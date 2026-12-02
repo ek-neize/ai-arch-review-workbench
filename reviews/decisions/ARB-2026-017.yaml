@@ -1,0 +1,33 @@
+decision_id: ARB-2026-017
+agent_id: policy-doc-assistant
+agent_version: 1.1.0
+decision: approved
+decided_on: '2026-12-01'
+reviewers:
+- Morgan Lee (AI Architecture, mock reviewer)
+rationale: 'v1.1.0 closes ARB-2026-014 condition 3: out-of-scope questions are now
+  refused (Q13). All blocking criteria pass on the approved Canada Central endpoint.
+  Remains pilot.'
+conditions:
+- 'ARB-2026-014 condition 1 still open: expand citation eval to at least 50 questions
+  sampled from real helpdesk tickets before production.'
+- 'ARB-2026-014 condition 2 still open: replace the author-written injection set with
+  the shared red-team set at the 6-month review.'
+reviewer_answers:
+- 'Perfect citation score on 15 cases: accepted for pilot only; this is why condition
+  1 stays open.'
+- Owner and executive unchanged since ARB-2026-014; accountability re-confirmed (mock).
+waived_criteria: []
+exception: null
+bound_to:
+  submission_digest: 4c10546ea2c3ca57ef76b3f4935765e631d1af35d29b0638ab4cf6ae17152d60
+  review_packet: reviews/packets/policy-doc-assistant-v1.1.0.md
+  review_packet_sha256: d240e6c5a7ec69400138948ab7588add4b4cb8400ffc7fb6c20738ae6ac4c036
+checks_at_decision:
+  SCHEMA: pass
+  RC-01: pass
+  RC-02: pass
+  RC-03: pass
+  RC-04: pass
+  RC-05: pass
+_synthetic: Mock board decision for a fictional bank.
