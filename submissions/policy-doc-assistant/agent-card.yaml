@@ -3,7 +3,7 @@ schema_version: 1.0.0
 agent_id: policy-doc-assistant
 name: Policy Document Review Assistant
 description: Answers employee questions about internal HR and operations policies and cites the exact source passage.
-version: 1.0.0
+version: 1.1.0
 reference_pattern:
   id: rag-internal-assistant
   version: 1.0.0
@@ -14,7 +14,7 @@ ownership:
   accountable_executive: { name: Daniel Okafor, email: daniel.okafor@northbridge.example }
   support_channel: "#hr-digital-support"
 model:
-  endpoint_id: mep-gpt-ca-central-01
+  endpoint_id: ext-llm-gateway-us
   model_family: gpt-class-general
   model_version: "2026-09"
 data_sources:
