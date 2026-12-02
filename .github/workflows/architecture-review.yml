@@ -4,10 +4,6 @@ name: Architecture governance checks
 # A red check means "blocked"; a green check means "ready for human review", NOT "approved".
 on:
   pull_request:
-    paths:
-      - "submissions/**"
-      - "standards/**"
-      - "governance/**"
   push:
     branches: [main]
   workflow_dispatch:
