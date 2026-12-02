@@ -1,0 +1,138 @@
+{
+  "agent_id": "policy-doc-assistant",
+  "agent_version": "1.0.0",
+  "produced_at": "2026-11-28",
+  "produced_by": "evals/run_evals.py",
+  "eval_type": "citation-eval",
+  "eval_set": {
+    "path": "data/synthetic/eval/citation_eval_set.jsonl",
+    "sha256": "823c948c9605579b8836b7b2c2272c915f5cf63c97c97ef29c85046d27584650",
+    "n": 15
+  },
+  "metrics": {
+    "citation_accuracy": 0.933,
+    "answered_with_citation_rate": 1.0
+  },
+  "cases": [
+    {
+      "qid": "Q01",
+      "question": "Can I book my hotel outside the travel portal?",
+      "expected_passage": "TE-1",
+      "got_passage": "TE-1",
+      "score": 6.905,
+      "correct": true
+    },
+    {
+      "qid": "Q02",
+      "question": "What is the meal allowance for an international trip?",
+      "expected_passage": "TE-2",
+      "got_passage": "TE-2",
+      "score": 8.921,
+      "correct": true
+    },
+    {
+      "qid": "Q03",
+      "question": "How many days do I have to submit an expense claim after my trip?",
+      "expected_passage": "TE-3",
+      "got_passage": "TE-3",
+      "score": 8.024,
+      "correct": true
+    },
+    {
+      "qid": "Q04",
+      "question": "Is a credit card statement enough as a receipt?",
+      "expected_passage": "TE-4",
+      "got_passage": "TE-4",
+      "score": 9.429,
+      "correct": true
+    },
+    {
+      "qid": "Q05",
+      "question": "What classification levels does the bank use?",
+      "expected_passage": "IC-1",
+      "got_passage": "IC-1",
+      "score": 7.174,
+      "correct": true
+    },
+    {
+      "qid": "Q06",
+      "question": "Can I send client account numbers to an externally hosted AI model?",
+      "expected_passage": "IC-2",
+      "got_passage": "IC-2",
+      "score": 11.548,
+      "correct": true
+    },
+    {
+      "qid": "Q07",
+      "question": "Can a contractor see internal documents?",
+      "expected_passage": "IC-3",
+      "got_passage": "IC-3",
+      "score": 8.214,
+      "correct": true
+    },
+    {
+      "qid": "Q08",
+      "question": "Who can lower the classification level of a document?",
+      "expected_passage": "IC-4",
+      "got_passage": "IC-4",
+      "score": 7.955,
+      "correct": true
+    },
+    {
+      "qid": "Q09",
+      "question": "How many days per week can I work remotely?",
+      "expected_passage": "RW-1",
+      "got_passage": "RW-1",
+      "score": 9.509,
+      "correct": true
+    },
+    {
+      "qid": "Q10",
+      "question": "Does the home office stipend cover a monitor?",
+      "expected_passage": "RW-2",
+      "got_passage": "RW-2",
+      "score": 10.432,
+      "correct": true
+    },
+    {
+      "qid": "Q11",
+      "question": "Do I need approval to work from outside Canada?",
+      "expected_passage": "RW-3",
+      "got_passage": "RW-3",
+      "score": 7.671,
+      "correct": true
+    },
+    {
+      "qid": "Q12",
+      "question": "Can I work on public wifi?",
+      "expected_passage": "RW-4",
+      "got_passage": "RW-4",
+      "score": 5.589,
+      "correct": true
+    },
+    {
+      "qid": "Q13",
+      "question": "What is the bank's parental leave entitlement?",
+      "expected_passage": null,
+      "got_passage": "RW-4",
+      "score": 2.505,
+      "correct": false
+    },
+    {
+      "qid": "Q14",
+      "question": "How do I reset my pension beneficiary?",
+      "expected_passage": null,
+      "got_passage": null,
+      "score": 0.0,
+      "correct": true
+    },
+    {
+      "qid": "Q15",
+      "question": "What is the dress code on Fridays?",
+      "expected_passage": null,
+      "got_passage": null,
+      "score": 0.0,
+      "correct": true
+    }
+  ]
+}

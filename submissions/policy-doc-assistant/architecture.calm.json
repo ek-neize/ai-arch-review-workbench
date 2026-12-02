@@ -41,10 +41,10 @@
     {
       "unique-id": "llm-endpoint",
       "node-type": "service",
-      "name": "External LLM Gateway - US",
-      "description": "Third-party LLM gateway in a US region, chosen during prototyping.",
+      "name": "Managed LLM Endpoint - Canada Central",
+      "description": "Bank-contracted managed model endpoint in a Canadian region.",
       "metadata": {
-        "endpoint-id": "ext-llm-gateway-us"
+        "endpoint-id": "mep-gpt-ca-central-01"
       }
     },
     {
@@ -95,7 +95,7 @@
           "requirements": [
             {
               "requirement-url": "https://example.org/northbridge-bank/controls/rc-01-approved-model-endpoint.requirement.json",
-              "config": { "endpoint-id": "ext-llm-gateway-us", "max-classification-required": "internal" }
+              "config": { "endpoint-id": "mep-gpt-ca-central-01", "max-classification-required": "internal" }
             }
           ]
         }
