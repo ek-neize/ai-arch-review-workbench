@@ -14,7 +14,7 @@ ownership:
   accountable_executive: { name: Daniel Okafor, email: daniel.okafor@northbridge.example }
   support_channel: "#hr-digital-support"
 model:
-  endpoint_id: ext-llm-gateway-us
+  endpoint_id: mep-gpt-ca-central-01
   model_family: gpt-class-general
   model_version: "2026-09"
 data_sources:
