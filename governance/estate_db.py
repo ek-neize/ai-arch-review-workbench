@@ -92,7 +92,9 @@ def build(db_path: Path = DEFAULT_DB, as_of: date | None = None, submissions_dir
                      "; ".join(d["reviewers"]), d["rationale"].strip(), json.dumps(d.get("conditions", [])),
                      bound.get("submission_digest"), bound.get("review_packet"),
                      str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)))
-        if d["agent_id"] not in latest or d["decided_on"] > latest[d["agent_id"]]["decided_on"]:
+        key = (d["decided_on"], d["decision_id"])          # decision_id breaks same-day ties
+        cur = latest.get(d["agent_id"])
+        if cur is None or key > (cur["decided_on"], cur["decision_id"]):
             latest[d["agent_id"]] = d
 
     # 3. assets: live checks where a submission exists, otherwise derive from open blocking findings

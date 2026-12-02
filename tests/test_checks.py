@@ -91,3 +91,28 @@ def test_evidence_for_wrong_version(sub):
 def test_schema_gate_stops_malformed_card(sub):
     edit_yaml(sub / "agent-card.yaml", lambda d: d.pop("ownership"))
     assert fails(run_all(sub, AS_OF)) == ["SCHEMA"]
+
+
+# ---------------------------------------------------------------- v1.1.0 demo submission
+V11 = ROOT / "examples" / "policy-doc-assistant-v1.1.0"
+
+
+def test_v110_failing_flags_exactly_rc01_and_rc02():
+    assert fails(run_all(V11 / "failing", AS_OF)) == ["RC-01", "RC-02"]
+
+
+def test_v110_passing_has_no_failures():
+    assert fails(run_all(V11 / "passing", AS_OF)) == []
+
+
+def test_v110_evidence_shows_q13_now_refused():
+    cases = json.loads((V11 / "passing" / "evidence" / "citation-eval.json").read_text())["cases"]
+    q13 = next(c for c in cases if c["qid"] == "Q13")
+    assert q13["got_passage"] is None and q13["correct"]
+
+
+def test_reusing_v100_evidence_for_v110_is_rejected(sub):
+    # classic shortcut: bump the version but keep last version's eval results
+    edit_yaml(sub / "agent-card.yaml", lambda d: d.update(version="1.1.0"))
+    msgs = [f.message for f in run_all(sub, AS_OF) if f.status == "fail"]
+    assert any("produced for version 1.0.0" in m for m in msgs)

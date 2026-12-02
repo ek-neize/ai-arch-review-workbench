@@ -17,6 +17,8 @@ Everything in this repo is **synthetic** and describes **Northbridge Bank, a fic
 | Board decisions | `reviews/decisions/*.yaml` | `ARB-2026-014` recorded with `governance/record_decision.py` (bound to packet + submission hash). The other three are hand-written "registry imports" (`bound_to: null`): decisions that pre-date the workbench. | Shows both the new controlled flow and realistic legacy records. |
 | Checks / review status | *(derived, not stored)* | Computed by `governance/estate_db.py` from live checks and decisions. Removed from `catalog.json` on purpose. | One source of truth per fact. |
 
+| v1.1.0 evaluation results | `examples/policy-doc-assistant-v1.1.0/passing/evidence/` | Same generator, `--agent-version 1.1.0 --min-score 3.0`. The threshold is stored in each file's `config`. Note: regenerating v1.0.0 evidence today adds that `config` field, so its sha256 changes even though the metrics are identical. | Shows a real version change with reproducible evidence. |
+
 ## The five asset stories
 
 | Asset | Story it tells |

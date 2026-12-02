@@ -75,12 +75,16 @@ class BM25:
 _INDEX: BM25 | None = None
 
 
-def answer(question: str) -> dict:
-    """Return {'answer', 'citation'}; citation is a passage id or None when refusing."""
+def answer(question: str, min_score: float | None = None) -> dict:
+    """Return {'answer', 'citation'}; citation is a passage id or None when refusing.
+
+    min_score is the refusal threshold. v1.0.0 used 2.0; v1.1.0 raises it to 3.0 to fix the
+    wrong-citation-instead-of-refusal failure (Q13) flagged by board decision ARB-2026-014.
+    """
     global _INDEX
     _INDEX = _INDEX or BM25(load_passages())
     top, score = _INDEX.search(question, k=1)[0]
-    if score < MIN_SCORE:
+    if score < (MIN_SCORE if min_score is None else min_score):
         return {"answer": "I could not find this in the approved policy library.", "citation": None, "score": round(score, 3)}
     return {"answer": top.text.strip(), "citation": top.pid, "score": round(score, 3)}
 

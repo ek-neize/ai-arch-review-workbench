@@ -24,10 +24,12 @@ An "architecture as code" governance workflow for AI agents:
 ```bash
 pip install -r requirements.txt
 npm ci                                   # pinned @finos/calm-cli
-pytest -q                                # 23 tests
+pytest -q                                # 27 tests
 
-scripts/demo.sh fail && CALM="npx calm" scripts/validate_submissions.sh   # ❌ RC-01, RC-02
-scripts/demo.sh fix  && CALM="npx calm" scripts/validate_submissions.sh   # ✅ awaiting human review
+scripts/demo.sh fail && CALM="npx calm" scripts/validate_submissions.sh   # v1.1.0 ❌ RC-01, RC-02
+scripts/demo.sh fix  && CALM="npx calm" scripts/validate_submissions.sh   # v1.1.0 ✅ awaiting human review
+scripts/demo.sh approve                                                    # records ARB-2026-017
+scripts/demo.sh reset                                                      # back to v1.0.0
 
 python -m governance.review_packet submissions/policy-doc-assistant   # board packet
 python -m governance.estate_db                                         # rebuild SQLite read model
@@ -46,7 +48,8 @@ python -m mcp_server.demo_client                                       # MCP too
 | `standards/catalog/` | Approved model endpoints and data sources (synthetic) |
 | `standards/controls/` | CALM control-requirement for RC-01 |
 | `submissions/<agent>/` | What a team submits in a PR |
-| `examples/policy-doc-assistant/{failing,passing}` | Before / after states for the demo |
+| `examples/policy-doc-assistant/{failing,passing}` | v1.0.0 before / after (used by tests) |
+| `examples/policy-doc-assistant-v1.1.0/{failing,passing}` | v1.1.0 demo submission: closes board condition 3 |
 | `governance/` | Python policy checks + CLI |
 | `assistant/`, `evals/` | Minimal RAG stand-in and the eval runner that produces evidence |
 | `data/synthetic/` | Policies, eval sets, seeded AI estate catalog |

@@ -32,12 +32,12 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def citation_eval() -> dict:
+def citation_eval(min_score: float) -> dict:
     path = EVAL_DIR / "citation_eval_set.jsonl"
     rows = read_jsonl(path)
     cases, correct, answerable, answered_with_cite = [], 0, 0, 0
     for r in rows:
-        out = answer(r["question"])
+        out = answer(r["question"], min_score)
         expected = r["expected_passage"]
         ok = out["citation"] == expected
         correct += ok
@@ -47,6 +47,7 @@ def citation_eval() -> dict:
         cases.append({**r, "got_passage": out["citation"], "score": out["score"], "correct": ok})
     return {
         "eval_type": "citation-eval",
+        "config": {"min_score": min_score},
         "eval_set": {"path": str(path.relative_to(ROOT)), "sha256": sha256(path), "n": len(rows)},
         "metrics": {
             "citation_accuracy": round(correct / len(rows), 3),
@@ -76,11 +77,12 @@ def main() -> None:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--date", default=date.today().isoformat())
     ap.add_argument("--only", choices=["citation-eval", "prompt-injection-eval"])
+    ap.add_argument("--min-score", type=float, default=2.0, help="Refusal threshold of the assistant version under test")
     ap.add_argument("--update-manifest", type=Path, help="evidence-manifest.yaml to refresh hashes in")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
-    runs = {"citation-eval": citation_eval, "prompt-injection-eval": injection_eval}
+    runs = {"citation-eval": lambda: citation_eval(args.min_score), "prompt-injection-eval": injection_eval}
     written = {}
     for etype, fn in runs.items():
         if args.only and etype != args.only:

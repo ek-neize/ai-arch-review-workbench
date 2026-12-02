@@ -347,3 +347,44 @@ Keeping them apart surfaces the interesting cases:
 3. "A team wants a 6-month exception." *(Tool refuses > 90 days; board can re-grant with a new remediation plan; repeated renewal is a signal the pattern or the platform needs fixing.)*
 4. "How do you know the approval covers what's running?" *(Submission digest; stale flag. Production would also compare against the deployed config.)*
 5. "What would you build next?" *(Run evals inside CI with signed outputs; nightly estate re-check; time-in-review metric; Action Agent pattern; LangGraph assistant behind the same interface.)*
+
+---
+
+# Milestone 2.1: a real version update, and a CI lesson learned the hard way
+
+## Step 16: Demo a *new version*, not a resubmission
+
+**Problem we hit:** our first demo PR swapped the v1.0.0 submission for a broken copy and then fixed it. After the fix, the PR changed **nothing** compared to `main`, which looks odd on camera, and that empty diff triggered the CI bug in Step 17.
+
+**What we did:** the demo now submits **v1.1.0**, which has a real reason to exist. It closes **condition 3** of board decision ARB-2026-014: the refusal threshold goes from 2.0 to 3.0, so Q13 ("parental leave") is now refused instead of answered with a weak citation.
+
+| Variant | What's in it | Result |
+|---|---|---|
+| `examples/policy-doc-assistant-v1.1.0/failing` | v1.1.0 + switched to `ext-llm-gateway-us` "to cut cost" + no new citation eval | ❌ RC-01, RC-02 |
+| `examples/policy-doc-assistant-v1.1.0/passing` | v1.1.0 on approved endpoint + fresh evals (`--min-score 3.0`) + `CHANGES.md` | ✅ |
+
+`scripts/demo.sh fail | fix | approve | reset` drives the whole recording. `approve` records **ARB-2026-017** inside the same PR, so **the approval travels with the change**: reviewers see code, evidence, packet and decision in one place before merge.
+
+**Things worth noticing in v1.1.0's evidence:**
+- Citation accuracy went **up** to 1.0, and the packet now *questions* it ("perfect score on 15 cases"). Better numbers don't end the conversation.
+- The refusal threshold is recorded in the evidence file (`config.min_score`), so anyone can reproduce exactly what was tested.
+- New test `test_reusing_v100_evidence_for_v110_is_rejected`: bumping the version but keeping last version's eval results fails RC-02. That's a very common real-world shortcut.
+
+> **Q: "How does your process handle a new version of an approved agent?"**
+> A: It's a new submission. Checks re-run, evidence must be produced for the new version (the check compares versions), and a new decision is recorded. If someone changes the submission without a new decision, the old approval is flagged stale because its hash no longer matches. Board conditions carry forward explicitly. ARB-2026-017 lists which ARB-2026-014 conditions are still open.
+
+## Step 17: The CI bug: path filters silently skipped a governance gate
+
+**What happened:** the workflow had `on: pull_request: paths: [submissions/**, …]`. After the fix commit, the PR's total diff against `main` touched no matching files, so **GitHub didn't run the gate at all**. `gh pr checks` said "no checks reported".
+
+**Why:** for `pull_request` events, GitHub evaluates path filters against the **whole PR diff versus the base branch**, not the latest commit.
+
+**Fix:** remove path filters from the governance workflow. It now runs on every PR.
+
+**The lesson to state in an interview:** a control that can be skipped isn't a control.
+1. A path-filtered workflow can't be made a **required status check**: PRs that skip it either merge unchecked or get stuck waiting forever.
+2. The gate is cheap (about 1 minute), so filtering it saves almost nothing and risks a lot.
+3. Use filters for expensive, optional jobs (e.g., a full load test), never for the gate.
+
+> **Q: "Tell me about a time your automation failed."**
+> A: My governance gate silently skipped a pull request because of a path filter. I noticed because the PR showed no checks instead of a pass. I removed the filter, made the gate run on every PR, and wrote down the rule: mandatory controls are never conditional. Next step is making it a required check so GitHub physically blocks the merge.
