@@ -1,0 +1,8 @@
+{
+  "name": "ai-arch-review-workbench",
+  "private": true,
+  "description": "Pins the FINOS CALM CLI version used locally and in CI.",
+  "devDependencies": {
+    "@finos/calm-cli": "1.74.3"
+  }
+}

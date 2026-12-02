@@ -1,0 +1,115 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+  "unique-id": "policy-doc-assistant",
+  "name": "Policy Document Review Assistant",
+  "description": "Answers employee questions about Northbridge Bank (fictional) internal policies and cites the source passages. Implements reference pattern rag-internal-assistant v1.0.0.",
+  "nodes": [
+    {
+      "unique-id": "employee",
+      "node-type": "actor",
+      "name": "Bank Employee",
+      "description": "Authenticated employee asking a policy question."
+    },
+    {
+      "unique-id": "assistant-ui",
+      "node-type": "webclient",
+      "name": "Policy Assistant Web UI",
+      "description": "Chat UI on the intranet. SSO required."
+    },
+    {
+      "unique-id": "rag-orchestrator",
+      "node-type": "service",
+      "name": "RAG Orchestrator (LangGraph)",
+      "description": "Retrieves passages, builds the grounded prompt, calls the model, returns answer with citations. No write tools."
+    },
+    {
+      "unique-id": "vector-store",
+      "node-type": "database",
+      "name": "Policy Vector Index",
+      "description": "Embeddings index of approved policy documents. Read-only for the orchestrator."
+    },
+    {
+      "unique-id": "document-corpus",
+      "node-type": "data-asset",
+      "name": "HR & Operations Policy Library",
+      "description": "Synthetic policy documents (travel & expense, information classification, remote work).",
+      "metadata": {
+        "data-source-id": "ds-policy-library",
+        "data-classification": "internal"
+      }
+    },
+    {
+      "unique-id": "llm-endpoint",
+      "node-type": "service",
+      "name": "External LLM Gateway - US",
+      "description": "Third-party LLM gateway in a US region, chosen during prototyping.",
+      "metadata": {
+        "endpoint-id": "ext-llm-gateway-us"
+      }
+    },
+    {
+      "unique-id": "internal-zone",
+      "node-type": "network",
+      "name": "Bank Internal Zone",
+      "description": "Trust boundary: bank-controlled network segment."
+    },
+    {
+      "unique-id": "model-hosting-zone",
+      "node-type": "network",
+      "name": "Contracted Model Hosting Zone",
+      "description": "Trust boundary: third-party hosted, private-link connected model hosting."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "employee-uses-assistant",
+      "description": "Employee asks questions through the web UI.",
+      "relationship-type": { "interacts": { "actor": "employee", "nodes": ["assistant-ui"] } }
+    },
+    {
+      "unique-id": "ui-to-orchestrator",
+      "description": "UI sends the question and user identity to the orchestrator.",
+      "protocol": "HTTPS",
+      "relationship-type": { "connects": { "source": { "node": "assistant-ui" }, "destination": { "node": "rag-orchestrator" } } }
+    },
+    {
+      "unique-id": "orchestrator-reads-vector-store",
+      "description": "Similarity search over the policy index.",
+      "relationship-type": { "connects": { "source": { "node": "rag-orchestrator" }, "destination": { "node": "vector-store" } } },
+      "metadata": { "access-mode": "read", "data-classification": "internal" }
+    },
+    {
+      "unique-id": "vector-store-indexes-corpus",
+      "description": "Index is built from the policy library.",
+      "relationship-type": { "composed-of": { "container": "vector-store", "nodes": ["document-corpus"] } }
+    },
+    {
+      "unique-id": "orchestrator-to-llm",
+      "description": "Grounded prompt containing retrieved internal passages is sent to the model.",
+      "protocol": "HTTPS",
+      "relationship-type": { "connects": { "source": { "node": "rag-orchestrator" }, "destination": { "node": "llm-endpoint" } } },
+      "metadata": { "data-classification": "internal" },
+      "controls": {
+        "approved-model-endpoint": {
+          "description": "Data at this classification may only be sent to an endpoint on the approved catalog (review criterion RC-01).",
+          "requirements": [
+            {
+              "requirement-url": "https://example.org/northbridge-bank/controls/rc-01-approved-model-endpoint.requirement.json",
+              "config": { "endpoint-id": "ext-llm-gateway-us", "max-classification-required": "internal" }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "internal-zone-boundary",
+      "description": "Components hosted inside the bank network.",
+      "relationship-type": { "deployed-in": { "container": "internal-zone", "nodes": ["assistant-ui", "rag-orchestrator", "vector-store"] } }
+    },
+    {
+      "unique-id": "model-hosting-zone-boundary",
+      "description": "Model endpoint sits across a trust boundary.",
+      "relationship-type": { "deployed-in": { "container": "model-hosting-zone", "nodes": ["llm-endpoint"] } }
+    }
+  ]
+}

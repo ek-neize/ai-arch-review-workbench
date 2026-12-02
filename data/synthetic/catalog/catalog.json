@@ -1,0 +1,201 @@
+{
+  "_synthetic": true,
+  "_generator": "data/synthetic/catalog/seed_catalog.py",
+  "seed": 20261201,
+  "as_of": "2026-12-01",
+  "assets": [
+    {
+      "agent_id": "policy-doc-assistant",
+      "name": "Policy Document Review Assistant",
+      "reference_pattern": "rag-internal-assistant@1.0.0",
+      "lifecycle": "pilot",
+      "risk_tier": "medium",
+      "owner_team": "HR Digital",
+      "technical_owner": "Priya Raman",
+      "accountable_executive": "Daniel Okafor",
+      "endpoint_id": "mep-gpt-ca-central-01",
+      "next_review_date": "2027-11-30",
+      "weekly_active_users": 56,
+      "wau_history_8w": [
+        22,
+        27,
+        29,
+        30,
+        37,
+        44,
+        53,
+        56
+      ]
+    },
+    {
+      "agent_id": "it-runbook-helper",
+      "name": "IT Runbook Helper",
+      "reference_pattern": "rag-internal-assistant@1.0.0",
+      "lifecycle": "production",
+      "risk_tier": "low",
+      "owner_team": "Technology Operations",
+      "technical_owner": "Marc Tremblay",
+      "accountable_executive": "Aisha Bello",
+      "endpoint_id": "mep-claude-ca-east-01",
+      "next_review_date": "2027-05-15",
+      "weekly_active_users": 456,
+      "wau_history_8w": [
+        249,
+        274,
+        287,
+        306,
+        375,
+        411,
+        432,
+        456
+      ]
+    },
+    {
+      "agent_id": "complaint-triage-agent",
+      "name": "Complaint Triage Agent",
+      "reference_pattern": "classification-agent@0.9.0",
+      "lifecycle": "production",
+      "risk_tier": "high",
+      "owner_team": "Client Care Analytics",
+      "technical_owner": "Sofia Chen",
+      "accountable_executive": "Robert Singh",
+      "endpoint_id": "mep-oss-llm-onprem-01",
+      "next_review_date": "2027-03-01",
+      "weekly_active_users": 1649,
+      "wau_history_8w": [
+        752,
+        919,
+        1017,
+        1151,
+        1322,
+        1423,
+        1496,
+        1649
+      ]
+    },
+    {
+      "agent_id": "product-faq-bot",
+      "name": "Retail Product FAQ Bot",
+      "reference_pattern": "rag-internal-assistant@1.0.0",
+      "lifecycle": "pilot",
+      "risk_tier": "low",
+      "owner_team": "Retail Digital",
+      "technical_owner": "Liam O'Connor",
+      "accountable_executive": "Grace Kim",
+      "endpoint_id": "mep-gpt-ca-central-01",
+      "next_review_date": "2026-10-31",
+      "weekly_active_users": 132,
+      "wau_history_8w": [
+        54,
+        60,
+        75,
+        79,
+        83,
+        98,
+        106,
+        132
+      ]
+    },
+    {
+      "agent_id": "meeting-notes-summarizer",
+      "name": "Meeting Notes Summarizer",
+      "reference_pattern": "rag-internal-assistant@1.0.0",
+      "lifecycle": "proposed",
+      "risk_tier": "medium",
+      "owner_team": "Corporate Strategy",
+      "technical_owner": "Noah Williams",
+      "accountable_executive": "Elena Petrova",
+      "endpoint_id": "mep-public-sandbox-01",
+      "next_review_date": "2027-06-30",
+      "weekly_active_users": 0,
+      "wau_history_8w": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-0031",
+      "agent_id": "complaint-triage-agent",
+      "criterion": "RC-02",
+      "severity": "high",
+      "status": "open",
+      "summary": "Prompt-injection evaluation evidence missing for v2.3.0.",
+      "evidence_link": "data/synthetic/estate/complaint-triage-agent/evidence-manifest.yaml",
+      "opened": "2026-07-10"
+    },
+    {
+      "finding_id": "F-0044",
+      "agent_id": "product-faq-bot",
+      "criterion": "RC-05",
+      "severity": "medium",
+      "status": "open",
+      "summary": "next_review_date 2026-10-31 has passed.",
+      "evidence_link": "data/synthetic/estate/product-faq-bot/agent-card.yaml",
+      "opened": "2026-11-01"
+    },
+    {
+      "finding_id": "F-0047",
+      "agent_id": "meeting-notes-summarizer",
+      "criterion": "RC-01",
+      "severity": "high",
+      "status": "open",
+      "summary": "Internal data routed to mep-public-sandbox-01 (ceiling: public).",
+      "evidence_link": "data/synthetic/estate/meeting-notes-summarizer/architecture.calm.json",
+      "opened": "2026-11-20"
+    },
+    {
+      "finding_id": "F-0048",
+      "agent_id": "meeting-notes-summarizer",
+      "criterion": "RC-02",
+      "severity": "high",
+      "status": "open",
+      "summary": "Citation evaluation evidence missing.",
+      "evidence_link": "data/synthetic/estate/meeting-notes-summarizer/evidence-manifest.yaml",
+      "opened": "2026-11-20"
+    },
+    {
+      "finding_id": "F-0049",
+      "agent_id": "policy-doc-assistant",
+      "criterion": "RC-01",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "Internal data routed to unapproved endpoint ext-llm-gateway-us.",
+      "evidence_link": "examples/policy-doc-assistant/failing/architecture.calm.json",
+      "opened": "2026-11-27"
+    },
+    {
+      "finding_id": "F-0050",
+      "agent_id": "policy-doc-assistant",
+      "criterion": "RC-02",
+      "severity": "high",
+      "status": "resolved",
+      "summary": "Citation evaluation evidence missing.",
+      "evidence_link": "examples/policy-doc-assistant/failing/evidence-manifest.yaml",
+      "opened": "2026-11-27"
+    }
+  ],
+  "exceptions": [
+    {
+      "exception_id": "EX-0007",
+      "agent_id": "complaint-triage-agent",
+      "criterion": "RC-02",
+      "finding_id": "F-0031",
+      "granted_by": "AI Architecture Review Board (mock)",
+      "granted_on": "2026-07-15",
+      "expires_on": "2026-10-15",
+      "remediation_plan": "Run prompt-injection eval on on-prem eval harness once available.",
+      "evidence_link": "data/synthetic/estate/complaint-triage-agent/exception-EX-0007.yaml",
+      "board_decision": "ARB-2026-009",
+      "overdue": true,
+      "days_overdue": 47
+    }
+  ]
+}

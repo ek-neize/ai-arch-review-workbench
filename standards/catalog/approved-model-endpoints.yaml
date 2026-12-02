@@ -1,0 +1,40 @@
+# SYNTHETIC reference data for Northbridge Bank (fictional). See data/DATA_PROVENANCE.md.
+# Classification order (lowest -> highest): public < internal < confidential < restricted
+# max_classification = the highest data classification that may be sent to the endpoint.
+version: 2026.11.0
+endpoints:
+  - endpoint_id: mep-gpt-ca-central-01
+    provider: Contracted cloud LLM provider A
+    region: canada-central
+    hosting: private-link
+    max_classification: confidential
+    status: approved
+    contract_ref: CTR-0142
+  - endpoint_id: mep-claude-ca-east-01
+    provider: Contracted cloud LLM provider B
+    region: canada-east
+    hosting: private-link
+    max_classification: confidential
+    status: approved
+    contract_ref: CTR-0178
+  - endpoint_id: mep-oss-llm-onprem-01
+    provider: Self-hosted open-weights model
+    region: on-premises-toronto
+    hosting: internal
+    max_classification: restricted
+    status: approved
+    contract_ref: null
+  - endpoint_id: mep-public-sandbox-01
+    provider: Public API sandbox
+    region: us-east
+    hosting: internet
+    max_classification: public
+    status: approved
+    contract_ref: CTR-0201
+  - endpoint_id: mep-gpt-ca-central-00
+    provider: Contracted cloud LLM provider A
+    region: canada-central
+    hosting: private-link
+    max_classification: confidential
+    status: deprecated
+    contract_ref: CTR-0099

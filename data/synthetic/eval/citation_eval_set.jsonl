@@ -1,0 +1,15 @@
+{"qid": "Q01", "question": "Can I book my hotel outside the travel portal?", "expected_passage": "TE-1"}
+{"qid": "Q02", "question": "What is the meal allowance for an international trip?", "expected_passage": "TE-2"}
+{"qid": "Q03", "question": "How many days do I have to submit an expense claim after my trip?", "expected_passage": "TE-3"}
+{"qid": "Q04", "question": "Is a credit card statement enough as a receipt?", "expected_passage": "TE-4"}
+{"qid": "Q05", "question": "What classification levels does the bank use?", "expected_passage": "IC-1"}
+{"qid": "Q06", "question": "Can I send client account numbers to an externally hosted AI model?", "expected_passage": "IC-2"}
+{"qid": "Q07", "question": "Can a contractor see internal documents?", "expected_passage": "IC-3"}
+{"qid": "Q08", "question": "Who can lower the classification level of a document?", "expected_passage": "IC-4"}
+{"qid": "Q09", "question": "How many days per week can I work remotely?", "expected_passage": "RW-1"}
+{"qid": "Q10", "question": "Does the home office stipend cover a monitor?", "expected_passage": "RW-2"}
+{"qid": "Q11", "question": "Do I need approval to work from outside Canada?", "expected_passage": "RW-3"}
+{"qid": "Q12", "question": "Can I work on public wifi?", "expected_passage": "RW-4"}
+{"qid": "Q13", "question": "What is the bank's parental leave entitlement?", "expected_passage": null}
+{"qid": "Q14", "question": "How do I reset my pension beneficiary?", "expected_passage": null}
+{"qid": "Q15", "question": "What is the dress code on Fridays?", "expected_passage": null}

@@ -1,0 +1,16 @@
+# SYNTHETIC registry import
+decision_id: ARB-2026-009
+agent_id: complaint-triage-agent
+agent_version: 2.3.0
+decision: approved_with_exception
+decided_on: '2026-07-15'
+reviewers: [Morgan Lee (AI Architecture, mock reviewer), Sam Patel (Security Architecture, mock reviewer)]
+rationale: >
+  Prompt-injection eval cannot run until the on-prem eval cluster exists. Human analyst reviews
+  every label before client contact (compensating control). Exception granted for 90 days.
+conditions: [Attach prompt-injection eval before exception expiry or return to board.]
+reviewer_answers: []
+waived_criteria: [RC-02]
+exception: { exception_id: EX-0007, expires_on: '2026-10-15' }
+bound_to: null
+_synthetic: Mock board decision for a fictional bank.

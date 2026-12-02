@@ -1,0 +1,73 @@
+name: Architecture governance checks
+
+# Runs on every pull request that touches a submission or a standard.
+# A red check means "blocked"; a green check means "ready for human review", NOT "approved".
+on:
+  pull_request:
+    paths:
+      - "submissions/**"
+      - "standards/**"
+      - "governance/**"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  governance-gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install pinned FINOS CALM CLI
+        run: npm ci || npm install
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+
+      - name: Validate CALM + run review criteria
+        id: gate
+        env:
+          CALM: npx calm
+        run: ./scripts/validate_submissions.sh
+
+      - name: Publish findings to the job summary
+        if: always()
+        run: cat governance-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Generate review packets (for the board)
+        if: always()
+        run: |
+          mkdir -p ci-packets
+          for s in submissions/*/; do python -m governance.review_packet "$s" || true; done
+          cp reviews/packets/*.md ci-packets/ 2>/dev/null || true
+
+      - name: Build estate read model (what the dashboard and MCP server read)
+        if: always()
+        run: python -m governance.estate_db
+
+      - name: Upload findings (feeds the dashboard in milestone 2)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance-outputs
+          path: |
+            governance-report.md
+            governance-findings.json
+            ci-packets/
+            .estate/estate.sqlite

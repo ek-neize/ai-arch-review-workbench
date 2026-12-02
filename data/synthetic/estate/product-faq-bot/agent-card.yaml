@@ -1,0 +1,10 @@
+# SYNTHETIC - excerpt of product-faq-bot Agent Card (fields relevant to F-0044)
+agent_id: product-faq-bot
+version: 1.2.0
+ownership:
+  owner_team: Retail Digital
+  technical_owner: { name: Liam O'Connor, email: liam.oconnor@northbridge.example }
+  accountable_executive: { name: Grace Kim, email: grace.kim@northbridge.example }
+lifecycle:
+  status: pilot
+  next_review_date: "2026-10-31"   # passed -> RC-05 fails (F-0044)

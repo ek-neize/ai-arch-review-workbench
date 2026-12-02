@@ -1,0 +1,14 @@
+# SYNTHETIC registry import
+decision_id: ARB-2025-031
+agent_id: product-faq-bot
+agent_version: 1.2.0
+decision: approved
+decided_on: '2025-11-03'
+reviewers: [Morgan Lee (AI Architecture, mock reviewer)]
+rationale: Public-classification source only; low risk tier. Approved for 12 months.
+conditions: [Annual re-review by 2026-10-31.]
+reviewer_answers: []
+waived_criteria: []
+exception: null
+bound_to: null
+_synthetic: Mock board decision for a fictional bank.

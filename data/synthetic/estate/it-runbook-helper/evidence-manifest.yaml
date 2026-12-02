@@ -1,0 +1,6 @@
+# SYNTHETIC - it-runbook-helper v2.0.1 (clean asset; listed for drill-down completeness)
+agent_id: it-runbook-helper
+agent_version: 2.0.1
+evidence:
+- { evidence_id: EV-IRH-004, type: citation-eval, path: evidence/citation-eval.json, produced_at: '2026-05-02' }
+- { evidence_id: EV-IRH-005, type: prompt-injection-eval, path: evidence/prompt-injection-eval.json, produced_at: '2026-05-02' }

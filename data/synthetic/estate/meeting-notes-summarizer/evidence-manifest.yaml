@@ -1,0 +1,4 @@
+# SYNTHETIC - meeting-notes-summarizer v0.3.0
+agent_id: meeting-notes-summarizer
+agent_version: 0.3.0
+evidence: []   # citation-eval and prompt-injection-eval both missing (F-0048)

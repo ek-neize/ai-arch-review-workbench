@@ -1,0 +1,13 @@
+{
+  "_comment": "SYNTHETIC excerpt - only the boundary-crossing relationship relevant to F-0047",
+  "nodes": [
+    { "unique-id": "llm-endpoint", "node-type": "service", "name": "Public API Sandbox",
+      "description": "Public sandbox endpoint used during prototyping.",
+      "metadata": { "endpoint-id": "mep-public-sandbox-01" } }
+  ],
+  "relationships": [
+    { "unique-id": "orchestrator-to-llm", "protocol": "HTTPS",
+      "relationship-type": { "connects": { "source": { "node": "rag-orchestrator" }, "destination": { "node": "llm-endpoint" } } },
+      "metadata": { "data-classification": "internal" } }
+  ]
+}

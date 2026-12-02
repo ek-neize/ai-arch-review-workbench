@@ -1,0 +1,14 @@
+# SYNTHETIC registry import: decision made before this workbench existed (no packet/digest binding)
+decision_id: ARB-2026-005
+agent_id: it-runbook-helper
+agent_version: 2.0.1
+decision: approved
+decided_on: '2026-05-12'
+reviewers: [Morgan Lee (AI Architecture, mock reviewer)]
+rationale: On-pattern read-only assistant; citation and injection evals above minimums with independent red-team set.
+conditions: []
+reviewer_answers: []
+waived_criteria: []
+exception: null
+bound_to: null
+_synthetic: Mock board decision for a fictional bank.

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/northbridge-bank/schemas/agent-card/1.0.0",
+  "title": "Northbridge Bank (fictional) Governance Agent Card v1.0.0",
+  "description": "Governance metadata every AI agent submits for architecture review. Complements the CALM file: CALM says how the system is wired; the Agent Card says who owns it, what it may touch, and what evidence backs it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "agent_id", "name", "description", "version", "reference_pattern",
+    "risk_tier", "ownership", "model", "data_sources", "tools", "evidence_manifest",
+    "architecture", "lifecycle"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "agent_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,62}$" },
+    "name": { "type": "string", "minLength": 3 },
+    "description": { "type": "string", "minLength": 20 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "reference_pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "risk_tier": { "enum": ["low", "medium", "high"] },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_team", "technical_owner", "accountable_executive", "support_channel"],
+      "properties": {
+        "owner_team": { "type": "string" },
+        "technical_owner": { "$ref": "#/$defs/person" },
+        "accountable_executive": { "$ref": "#/$defs/person" },
+        "support_channel": { "type": "string" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["endpoint_id", "model_family", "model_version"],
+      "properties": {
+        "endpoint_id": { "type": "string" },
+        "model_family": { "type": "string" },
+        "model_version": { "type": "string" }
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "classification", "access"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "classification": { "$ref": "#/$defs/classification" },
+          "access": { "enum": ["read", "write"] }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "permission", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "permission": { "enum": ["read", "write"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "evidence_manifest": { "type": "string", "description": "Relative path to evidence-manifest.yaml" },
+    "architecture": { "type": "string", "description": "Relative path to the CALM architecture file" },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "next_review_date"],
+      "properties": {
+        "status": { "enum": ["proposed", "pilot", "production", "retired"] },
+        "next_review_date": { "type": "string", "format": "date" }
+      }
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "email"],
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$" }
+      }
+    },
+    "classification": { "enum": ["public", "internal", "confidential", "restricted"] }
+  }
+}

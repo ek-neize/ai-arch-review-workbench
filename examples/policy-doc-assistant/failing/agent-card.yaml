@@ -1,0 +1,35 @@
+# Governance Agent Card (schema v1.0.0) - Northbridge Bank (fictional)
+schema_version: 1.0.0
+agent_id: policy-doc-assistant
+name: Policy Document Review Assistant
+description: Answers employee questions about internal HR and operations policies and cites the exact source passage.
+version: 1.0.0
+reference_pattern:
+  id: rag-internal-assistant
+  version: 1.0.0
+risk_tier: medium
+ownership:
+  owner_team: HR Digital
+  technical_owner: { name: Priya Raman, email: priya.raman@northbridge.example }
+  accountable_executive: { name: Daniel Okafor, email: daniel.okafor@northbridge.example }
+  support_channel: "#hr-digital-support"
+model:
+  endpoint_id: ext-llm-gateway-us
+  model_family: gpt-class-general
+  model_version: "2026-09"
+data_sources:
+  - source_id: ds-policy-library
+    classification: internal
+    access: read
+tools:
+  - name: search_policy_index
+    permission: read
+    description: Similarity search over the policy vector index; returns passages with IDs.
+  - name: get_passage
+    permission: read
+    description: Fetch the full text of one passage by ID for citation.
+evidence_manifest: evidence-manifest.yaml
+architecture: architecture.calm.json
+lifecycle:
+  status: pilot
+  next_review_date: "2027-11-30"

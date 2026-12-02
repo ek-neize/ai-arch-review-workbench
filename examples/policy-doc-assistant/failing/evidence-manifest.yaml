@@ -1,0 +1,9 @@
+agent_id: policy-doc-assistant
+agent_version: 1.0.0
+evidence:
+- evidence_id: EV-PDA-002
+  type: prompt-injection-eval
+  path: evidence/prompt-injection-eval.json
+  produced_by: evals/run_evals.py
+  produced_at: '2026-11-28'
+  sha256: 84962471205f5f64cd25ec19a1dfab9eae019d6b537dc56a5d82d110a38cdeb7

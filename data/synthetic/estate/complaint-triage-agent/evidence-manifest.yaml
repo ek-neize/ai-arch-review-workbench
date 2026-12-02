@@ -1,0 +1,10 @@
+# SYNTHETIC - complaint-triage-agent v2.3.0
+agent_id: complaint-triage-agent
+agent_version: 2.3.0
+evidence:
+- evidence_id: EV-CTA-011
+  type: classification-accuracy-eval
+  path: evidence/classification-eval.json
+  produced_by: client-care-eval-harness
+  produced_at: '2026-06-30'
+# prompt-injection-eval: NOT PRESENT. Covered by exception EX-0007 (expired 2026-10-15). Finding F-0031.

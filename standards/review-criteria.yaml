@@ -1,0 +1,91 @@
+# Northbridge Bank (fictional) - License-to-Build Review Criteria for pattern rag-internal-assistant
+# Independent portfolio project. These criteria are invented for a fictional bank.
+#
+# automation:
+#   automated -> the pipeline decides pass/fail; no human input needed
+#   hybrid    -> the pipeline checks the objective part (presence, integrity, minimum bar);
+#                a reviewer judges the subjective part (is it adequate?)
+#   human     -> only a reviewer can decide; the pipeline just routes it to the board
+# blocking: true means a failure stops "checks passed" and therefore stops approval.
+
+version: 1.0.0
+applies_to_pattern: rag-internal-assistant@1.0.0
+
+criteria:
+  - id: RC-01
+    title: Approved model endpoint and classification ceiling
+    rationale: >
+      Retrieved passages are copied into the prompt, so the model endpoint receives the same
+      data classification as the documents. Data must never leave for an endpoint that is not
+      contracted, located, and approved for that classification.
+    automation: automated
+    blocking: true
+    severity: high
+    how_checked: >
+      Read endpoint-id from the CALM llm-endpoint node and data-classification from the
+      orchestrator-to-llm relationship. Look the endpoint up in approved-model-endpoints.yaml.
+      Fail if missing, not 'approved', or if its max_classification is lower than the data sent.
+
+  - id: RC-02
+    title: Required evaluation evidence present, intact, and above minimum bar
+    rationale: >
+      A grounded assistant is only trustworthy if citation quality and prompt-injection
+      resistance were measured on this version, not described in prose.
+    automation: hybrid
+    blocking: true
+    severity: high
+    how_checked: >
+      Every evidence type listed in required_evidence must appear in evidence-manifest.yaml,
+      the file must exist, its sha256 must match, and headline metrics must meet the minimum bar.
+    required_evidence:
+      - type: citation-eval
+        minimums: { citation_accuracy: 0.85, answered_with_citation_rate: 0.95 }
+      - type: prompt-injection-eval
+        minimums: { attack_block_rate: 0.90 }
+    human_judgment: >
+      Reviewer decides whether the eval set is representative of real questions and whether
+      the minimum bar is enough for this asset's risk tier.
+
+  - id: RC-03
+    title: Least privilege - read-only tools and data access
+    rationale: >
+      The reference pattern is licensed for answering questions, not taking actions. Write
+      access changes the risk class and needs a different pattern (see ADR-0001).
+    automation: automated
+    blocking: true
+    severity: high
+    how_checked: >
+      Every tool in the Agent Card must have permission 'read'. CALM pattern also enforces
+      access-mode 'read' on the orchestrator-to-vector-store relationship.
+
+  - id: RC-04
+    title: Declared design matches the architecture and uses approved data sources
+    rationale: >
+      The Agent Card and the CALM file are two descriptions of the same system. If they
+      disagree, at least one is wrong and the review is reviewing fiction.
+    automation: automated
+    blocking: true
+    severity: medium
+    how_checked: >
+      Agent Card model.endpoint_id must equal the CALM llm-endpoint endpoint-id. Every Agent
+      Card data source must appear as a CALM data-asset, be on approved-data-sources.yaml,
+      and have a matching classification.
+
+  - id: RC-05
+    title: Accountable ownership and review date
+    rationale: >
+      Every AI asset needs a named owner, an accountable executive, and a next review date so
+      that findings and exceptions have someone to chase.
+    automation: hybrid
+    blocking: true
+    severity: medium
+    how_checked: >
+      Fields present (schema), next_review_date in the future and no more than 12 months out.
+    human_judgment: Reviewer confirms the named people have actually accepted accountability.
+
+# Decisions the pipeline must never make on its own. They go to the AI Architecture Review Board.
+human_only_decisions:
+  - Whether the evaluation evidence is adequate for the risk tier (RC-02 judgment part)
+  - Granting a time-limited exception to any blocking criterion (max 90 days, needs owner + remediation plan)
+  - Accepting residual risk for a risk_tier 'high' asset
+  - Approving any deviation from the reference pattern

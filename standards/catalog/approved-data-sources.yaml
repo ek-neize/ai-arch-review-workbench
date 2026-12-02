@@ -1,0 +1,23 @@
+# SYNTHETIC reference data for Northbridge Bank (fictional). See data/DATA_PROVENANCE.md.
+version: 2026.11.0
+data_sources:
+  - source_id: ds-policy-library
+    name: HR & Operations Policy Library
+    classification: internal
+    steward: Policy Office
+    approved_uses: [retrieval]
+  - source_id: ds-product-faq
+    name: Retail Product FAQ
+    classification: public
+    steward: Retail Marketing
+    approved_uses: [retrieval]
+  - source_id: ds-incident-tickets
+    name: IT Incident Tickets
+    classification: confidential
+    steward: Technology Operations
+    approved_uses: [retrieval, analytics]
+  - source_id: ds-client-complaints
+    name: Client Complaint Records
+    classification: restricted
+    steward: Client Care
+    approved_uses: [analytics]

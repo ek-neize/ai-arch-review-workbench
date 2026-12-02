@@ -1,0 +1,167 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+  "$id": "https://example.org/northbridge-bank/patterns/rag-internal-assistant/1.0.0/pattern.json",
+  "title": "Northbridge Bank (fictional) - Internal RAG Assistant Reference Pattern v1.0.0",
+  "description": "Approved pattern for read-only retrieval-augmented assistants that answer employee questions over internal documents. Independent portfolio project; not affiliated with any real bank.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "employee" },
+            "node-type": { "const": "actor" }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "assistant-ui" },
+            "node-type": { "const": "webclient" }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "rag-orchestrator" },
+            "node-type": { "const": "service" }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "vector-store" },
+            "node-type": { "const": "database" }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "document-corpus" },
+            "node-type": { "const": "data-asset" },
+            "metadata": {
+              "type": "object",
+              "required": ["data-source-id", "data-classification"]
+            }
+          },
+          "required": ["metadata"]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "llm-endpoint" },
+            "node-type": { "const": "service" },
+            "metadata": {
+              "type": "object",
+              "required": ["endpoint-id"]
+            }
+          },
+          "required": ["metadata"]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "internal-zone" },
+            "node-type": { "const": "network" }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+          "properties": {
+            "unique-id": { "const": "model-hosting-zone" },
+            "node-type": { "const": "network" }
+          }
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "employee-uses-assistant" },
+            "relationship-type": {
+              "const": { "interacts": { "actor": "employee", "nodes": ["assistant-ui"] } }
+            }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "ui-to-orchestrator" },
+            "protocol": { "const": "HTTPS" },
+            "relationship-type": {
+              "const": { "connects": { "source": { "node": "assistant-ui" }, "destination": { "node": "rag-orchestrator" } } }
+            }
+          },
+          "required": ["protocol"]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "orchestrator-reads-vector-store" },
+            "relationship-type": {
+              "const": { "connects": { "source": { "node": "rag-orchestrator" }, "destination": { "node": "vector-store" } } }
+            },
+            "metadata": {
+              "type": "object",
+              "properties": {
+                "access-mode": { "const": "read" }
+              },
+              "required": ["access-mode", "data-classification"]
+            }
+          },
+          "required": ["metadata"]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "vector-store-indexes-corpus" },
+            "relationship-type": {
+              "const": { "composed-of": { "container": "vector-store", "nodes": ["document-corpus"] } }
+            }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "orchestrator-to-llm" },
+            "protocol": { "const": "HTTPS" },
+            "relationship-type": {
+              "const": { "connects": { "source": { "node": "rag-orchestrator" }, "destination": { "node": "llm-endpoint" } } }
+            },
+            "metadata": {
+              "type": "object",
+              "required": ["data-classification"]
+            }
+          },
+          "required": ["protocol", "metadata"]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "internal-zone-boundary" },
+            "relationship-type": {
+              "const": { "deployed-in": { "container": "internal-zone", "nodes": ["assistant-ui", "rag-orchestrator", "vector-store"] } }
+            }
+          }
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+          "properties": {
+            "unique-id": { "const": "model-hosting-zone-boundary" },
+            "relationship-type": {
+              "const": { "deployed-in": { "container": "model-hosting-zone", "nodes": ["llm-endpoint"] } }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": ["nodes", "relationships"]
+}

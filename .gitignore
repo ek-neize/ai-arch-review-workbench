@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+governance-report.md
+governance-findings.json
+*.sqlite
+.estate/
+ci-packets/
+.venv/

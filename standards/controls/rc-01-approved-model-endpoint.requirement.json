@@ -1,0 +1,13 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+  "$id": "https://example.org/northbridge-bank/controls/rc-01-approved-model-endpoint.requirement.json",
+  "control-id": "RC-01",
+  "name": "Approved Model Endpoint",
+  "description": "Data sent to a model endpoint must not exceed that endpoint's approved data-classification ceiling, and the endpoint must be on the approved catalog. The config below declares which endpoint is used and the highest classification sent to it; the Python policy check compares it with standards/catalog/approved-model-endpoints.yaml.",
+  "type": "object",
+  "properties": {
+    "endpoint-id": { "type": "string" },
+    "max-classification-required": { "enum": ["public", "internal", "confidential", "restricted"] }
+  },
+  "required": ["endpoint-id", "max-classification-required"]
+}
