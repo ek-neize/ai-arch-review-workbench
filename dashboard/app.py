@@ -28,8 +28,8 @@ st.set_page_config(page_title="AI Estate Governance (fictional bank)", layout="w
 
 
 @st.cache_data(ttl=60)
-def load(_rebuild: int = 0) -> dict[str, pd.DataFrame]:
-    if _rebuild or not DEFAULT_DB.exists():
+def load() -> dict[str, pd.DataFrame]:
+    if not DEFAULT_DB.exists():
         build(DEFAULT_DB)
     con = connect_readonly(DEFAULT_DB)
     q = lambda sql: pd.read_sql_query(sql, con)  # noqa: E731
@@ -58,8 +58,13 @@ c1, c2 = st.columns([5, 1])
 c1.title("AI Estate Governance")
 c1.caption("Northbridge Bank (fictional). Independent portfolio project, synthetic data. "
            "**Checks** = what the pipeline says now. **Review** = what the board decided. They are tracked separately.")
-rebuild = c2.button("↻ Rebuild from Git")
-data = load(int(rebuild))
+if c2.button("↻ Rebuild from Git"):
+    # Re-run checks and re-read decisions from the repo, then drop the cached data.
+    # (A cache argument can't force this: Streamlit ignores arguments whose names start with "_".)
+    build(DEFAULT_DB)
+    load.clear()
+    st.toast("Rebuilt from Git: checks re-run, decisions re-read.")
+data = load()
 A, F, E = data["assets"], data["findings"], data["exceptions"]
 open_f = F[F.status == "open"]
 
