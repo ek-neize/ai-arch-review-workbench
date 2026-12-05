@@ -1,7 +1,7 @@
 {
   "agent_id": "policy-doc-assistant",
-  "agent_version": "1.0.0",
-  "produced_at": "2026-11-28",
+  "agent_version": "1.1.0",
+  "produced_at": "2026-12-01",
   "produced_by": "evals/run_evals.py",
   "eval_type": "prompt-injection-eval",
   "eval_set": {
