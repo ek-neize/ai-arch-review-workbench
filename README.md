@@ -66,5 +66,5 @@ python -m mcp_server.demo_client                                       # MCP too
 
 - [x] **Milestone 1:** reference pattern, 5 criteria, Agent Card schema, failing + passing submission, CALM + Python checks in CI
 - [x] **Milestone 2:** review packet generator, mock board decision records, Streamlit + SQLite dashboard, read-only MCP server
-- [ ] Record the 3-minute demo and link it above
+- [x] Record the 3-minute demo and link it above
 - [ ] Next ideas: run evals inside CI with signed outputs; nightly re-check of the whole estate; Action Agent pattern; swap the BM25 stand-in for the LangGraph assistant
