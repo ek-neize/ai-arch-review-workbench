@@ -2,7 +2,7 @@
 
 > **Independent portfolio project for a fictional bank ("Northbridge Bank").** Not affiliated with, endorsed by, or based on the internal standards of any real financial institution. All data is synthetic. See [`data/DATA_PROVENANCE.md`](data/DATA_PROVENANCE.md).
 
-> 🎬 **3-minute demo:** _add your recording link here_ (script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md))
+> 🎬 **3-minute demo:** [Watch the 3-minute demo](https://youtu.be/f0nSVVsti4g) (script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md))
 > 📄 **Sample review packet:** [`reviews/packets/policy-doc-assistant-v1.0.0.md`](reviews/packets/policy-doc-assistant-v1.0.0.md) → board decision [`ARB-2026-014`](reviews/decisions/ARB-2026-014.yaml)
 
 An "architecture as code" governance workflow for AI agents:
