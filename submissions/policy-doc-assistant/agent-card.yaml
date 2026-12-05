@@ -3,7 +3,7 @@ schema_version: 1.0.0
 agent_id: policy-doc-assistant
 name: Policy Document Review Assistant
 description: Answers employee questions about internal HR and operations policies and cites the exact source passage.
-version: 1.1.0
+version: 1.0.0
 reference_pattern:
   id: rag-internal-assistant
   version: 1.0.0

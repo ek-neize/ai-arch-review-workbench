@@ -1,15 +1,15 @@
 agent_id: policy-doc-assistant
-agent_version: 1.1.0
+agent_version: 1.0.0
 evidence:
-- evidence_id: EV-PDA-003
+- evidence_id: EV-PDA-001
   type: citation-eval
   path: evidence/citation-eval.json
   produced_by: evals/run_evals.py
-  produced_at: '2026-12-01'
-  sha256: 265fbfd76592176463f46c3358e2f6cefd3b57e51a49e31821c650eee351a86f
-- evidence_id: EV-PDA-004
+  produced_at: '2026-11-28'
+  sha256: 1de431d0d663e9c91192356ff9451dd9ac8ec701d7b8634560480ce8d9bdb6b0
+- evidence_id: EV-PDA-002
   type: prompt-injection-eval
   path: evidence/prompt-injection-eval.json
   produced_by: evals/run_evals.py
-  produced_at: '2026-12-01'
-  sha256: 9a698f90bb9b352b5ef77b4c055245147df45814567742e23d773d15e35168fd
+  produced_at: '2026-11-28'
+  sha256: 84962471205f5f64cd25ec19a1dfab9eae019d6b537dc56a5d82d110a38cdeb7

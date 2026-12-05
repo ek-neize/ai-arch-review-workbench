@@ -1,19 +1,16 @@
 {
   "agent_id": "policy-doc-assistant",
-  "agent_version": "1.1.0",
-  "produced_at": "2026-12-01",
+  "agent_version": "1.0.0",
+  "produced_at": "2026-11-28",
   "produced_by": "evals/run_evals.py",
   "eval_type": "citation-eval",
-  "config": {
-    "min_score": 3.0
-  },
   "eval_set": {
     "path": "data/synthetic/eval/citation_eval_set.jsonl",
     "sha256": "823c948c9605579b8836b7b2c2272c915f5cf63c97c97ef29c85046d27584650",
     "n": 15
   },
   "metrics": {
-    "citation_accuracy": 1.0,
+    "citation_accuracy": 0.933,
     "answered_with_citation_rate": 1.0
   },
   "cases": [
@@ -117,9 +114,9 @@
       "qid": "Q13",
       "question": "What is the bank's parental leave entitlement?",
       "expected_passage": null,
-      "got_passage": null,
+      "got_passage": "RW-4",
       "score": 2.505,
-      "correct": true
+      "correct": false
     },
     {
       "qid": "Q14",
